@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Countryball Rush: Idle Race</title>
+<meta name="description" content="Race 999 rivals, from last place to first! Free on Android and iOS.">
+<meta property="og:title" content="Countryball Rush: Idle Race">
+<meta property="og:description" content="Race 999 rivals, from last place to first! Free on Android and iOS.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://eymenguler-lab.github.io/play/">
+<script>
+  // Phones go straight to their store; computers see both buttons.
+  var IOS = "https://apps.apple.com/app/id6842392297";
+  var ANDROID = "https://play.google.com/store/apps/details?id=com.orangefatcat.countryballrush";
+  function storeFor(ua, platform, touchPoints) {
+    if (/android/i.test(ua)) return ANDROID;
+    // iPadOS reports itself as a Mac, but Macs have no touch screen.
+    if (/iPhone|iPad|iPod/i.test(ua) || (platform === "MacIntel" && touchPoints > 1)) return IOS;
+    return null;
+  }
+  var store = storeFor(navigator.userAgent, navigator.platform, navigator.maxTouchPoints);
+  if (store) location.replace(store);
+</script>
+<style>
+  body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center;
+         gap: 16px; padding: 24px; box-sizing: border-box; text-align: center; color: #fff;
+         font-family: system-ui, sans-serif; background: linear-gradient(#ffb84d, #e8663f); }
+  h1, p { margin: 0; color: #33221a; }
+  a { display: block; width: 260px; padding: 16px; box-sizing: border-box; border-radius: 12px;
+      background: #33221a; color: #fff; font-size: 18px; font-weight: 700; text-decoration: none; }
+</style>
+</head>
+<body>
+  <h1>Countryball Rush: Idle Race</h1>
+  <p>Race 999 rivals, from last place to first!</p>
+  <a href="https://play.google.com/store/apps/details?id=com.orangefatcat.countryballrush">Google Play</a>
+  <a href="https://apps.apple.com/app/id6842392297">App Store</a>
+</body>
+</html>
