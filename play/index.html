@@ -2,15 +2,22 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Countryball Rush: Idle Race</title>
 <meta name="description" content="Race 999 rivals, from last place to first! Free on Android and iOS.">
+<meta name="theme-color" content="#2b3040">
 <meta property="og:title" content="Countryball Rush: Idle Race">
 <meta property="og:description" content="Race 999 rivals, from last place to first! Free on Android and iOS.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://eymenguler-lab.github.io/play/">
+<meta property="og:image" content="https://eymenguler-lab.github.io/play/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
 <script>
-  // Phones go straight to their store; computers see both buttons.
+  // Phones go straight to their store; computers see the page. Add ?stay to view the page on a phone.
   var IOS = "https://apps.apple.com/app/id6842392297";
   var ANDROID = "https://play.google.com/store/apps/details?id=com.orangefatcat.countryballrush";
   function storeFor(ua, platform, touchPoints) {
@@ -20,21 +27,72 @@
     return null;
   }
   var store = storeFor(navigator.userAgent, navigator.platform, navigator.maxTouchPoints);
-  if (store) location.replace(store);
+  if (store && !/[?&]stay\b/.test(location.search)) location.replace(store);
 </script>
 <style>
-  body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center;
-         gap: 16px; padding: 24px; box-sizing: border-box; text-align: center; color: #fff;
-         font-family: system-ui, sans-serif; background: linear-gradient(#ffb84d, #e8663f); }
-  h1, p { margin: 0; color: #33221a; }
-  a { display: block; width: 260px; padding: 16px; box-sizing: border-box; border-radius: 12px;
-      background: #33221a; color: #fff; font-size: 18px; font-weight: 700; text-decoration: none; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #2b3040; }
+  /* Wide screens: a soft copy of the scene fills the sides. */
+  .backdrop { position: fixed; inset: -40px; background: url(splash.jpg) center 60% / cover; filter: blur(22px); }
+  /* The splash is 3:4. It fits the height, and phones crop its sides without touching the logo. */
+  .scene { --w: min(75vh, 170vw); --w: min(75svh, 170vw); position: fixed; top: 0; left: 50%; width: var(--w); aspect-ratio: 3 / 4;
+           transform: translateX(-50%); background: url(splash.jpg) center / 100% 100%; }
+  @media (min-aspect-ratio: 4/5) {
+    .scene { -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
+             mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); }
+  }
+  @media (max-aspect-ratio: 4/5) { .backdrop { display: none; } }
+  .stores { position: fixed; z-index: 2; left: 50%; transform: translateX(-50%); top: calc(min(75vh, 170vw) * 1.06);
+            top: calc(min(75svh, 170vw) * 1.06); display: flex; justify-content: center; align-items: center;
+            gap: clamp(10px, 2vh, 20px); --h: clamp(44px, min(7.4vh, 12.5vw), 68px); }
+  .stores a { display: block; height: var(--h); border-radius: calc(var(--h) * .16); transition: transform .15s; }
+  .stores a:hover { transform: scale(1.05); }
+  .stores a:focus-visible { outline: 3px solid #ffc81e; outline-offset: 3px; }
+  .stores img { display: block; height: 100%; }
+  /* Google's badge file has empty space around it; crop to the badge itself. */
+  .stores .play { overflow: hidden; width: calc(var(--h) * 564 / 168); position: relative; }
+  .stores .play img { position: absolute; height: calc(var(--h) * 250 / 168); left: calc(var(--h) * -41 / 168); top: calc(var(--h) * -41 / 168); max-width: none; }
+  /* Countryballs racing along the road under the buttons. */
+  .race { position: fixed; z-index: 1; left: 0; right: 0; bottom: 1.6vh; height: 8vh; pointer-events: none; --s: clamp(38px, 7vh, 66px); }
+  .ball { position: absolute; bottom: 0; left: 0; width: var(--s); height: var(--s); animation: run var(--t) linear var(--d) infinite both; }
+  .ball svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .ball .flag { animation: roll 1.5s linear infinite; }
+  .ball::after { content: ""; position: absolute; left: 8%; right: 8%; bottom: -5%; height: 14%; border-radius: 50%; background: #0005; z-index: -1; }
+  @keyframes run { from { transform: translateX(-12vh); } to { transform: translateX(calc(100vw + 12vh)); } }
+  @keyframes roll { to { transform: rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) {
+    .ball { animation: none; left: calc(var(--i) * 18% + 6%); } .ball .flag { animation: none; }
+  }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 </style>
 </head>
 <body>
-  <h1>Countryball Rush: Idle Race</h1>
-  <p>Race 999 rivals, from last place to first!</p>
-  <a href="https://play.google.com/store/apps/details?id=com.orangefatcat.countryballrush">Google Play</a>
-  <a href="https://apps.apple.com/app/id6842392297">App Store</a>
+  <h1 class="sr">Countryball Rush: Idle Race</h1>
+  <div class="backdrop"></div>
+  <div class="scene" role="img" aria-label="Countryballs racing to the trophy"></div>
+  <nav class="stores" aria-label="Download the game">
+    <a href="https://apps.apple.com/app/id6842392297"><img src="app-store.svg" alt="Download on the App Store"></a>
+    <a class="play" href="https://play.google.com/store/apps/details?id=com.orangefatcat.countryballrush"><img src="google-play.png" alt="Get it on Google Play"></a>
+  </nav>
+  <div class="race" id="race" aria-hidden="true"></div>
+<script>
+  var flags = [
+    // Italy, Ukraine, Japan, Sweden, France
+    '<path fill="#fff" d="M0 0h100v100H0z"/><path fill="#1a9850" d="M0 0h34v100H0z"/><path fill="#d8232f" d="M66 0h34v100H66z"/>',
+    '<path fill="#2f7de0" d="M0 0h100v50H0z"/><path fill="#ffd21f" d="M0 50h100v50H0z"/>',
+    '<path fill="#fff" d="M0 0h100v100H0z"/><circle cx="50" cy="50" r="26" fill="#d8232f"/>',
+    '<path fill="#1f66b0" d="M0 0h100v100H0z"/><path fill="#ffd21f" d="M28 0h16v100H28zM0 42h100v16H0z"/>',
+    '<path fill="#fff" d="M0 0h100v100H0z"/><path fill="#24439c" d="M0 0h34v100H0z"/><path fill="#d8232f" d="M66 0h34v100H66z"/>'
+  ];
+  var time = 13, delay = [-1, -3.2, -6.1, -8.3, -11];
+  document.getElementById("race").innerHTML = flags.map(function (flag, i) {
+    // The flag rolls; the shine, outline and eyes stay upright like in the game art.
+    return '<div class="ball" style="--t:' + time + 's;--d:' + delay[i] + 's;--i:' + i + '">' +
+      '<svg class="flag" viewBox="0 0 100 100"><clipPath id="c' + i + '"><circle cx="50" cy="50" r="47"/></clipPath><g clip-path="url(#c' + i + ')">' + flag + '</g></svg>' +
+      '<svg viewBox="0 0 100 100"><path d="M18 38a36 36 0 0 1 26-22" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="6" stroke-linecap="round"/>' +
+      '<circle cx="50" cy="50" r="47" fill="none" stroke="#111" stroke-width="6"/>' +
+      '<g fill="#fff" stroke="#111" stroke-width="5"><ellipse cx="50" cy="47" rx="11" ry="13"/><ellipse cx="78" cy="47" rx="10" ry="13"/></g></svg></div>';
+  }).join("");
+</script>
 </body>
 </html>
